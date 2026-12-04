@@ -1,0 +1,46 @@
+[data-theme="school"] {
+    color-scheme: light;
+
+    --color-primary: #762633;
+    --color-primary-content: #FFFFFF;
+    --color-primary-hover: #6e2834;
+    --color-primary-light: #ffeaee;
+
+    --color-secondary: #B88B4A;
+    --color-secondary-content: #38282B;
+
+    --color-accent: #F2E5DF;
+    --color-accent-content: #38282B;
+
+    --color-base-100: #FBF8F3;
+    --color-base-200: #FFFFFF;
+    --color-base-300: #DDD6E8;
+    --color-base-content: #74545a;
+
+    --color-neutral: #38282B;
+    --color-neutral-content: #FFFFFF;
+
+    --color-heading: #38282B;
+    --color-muted: #5f5355;
+
+    --color-success: #15803D;
+    --color-warning: #B45309;
+    --color-error: #DC2626;
+    --color-info: #2563EB;
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 800ms ease-out both;
+}
