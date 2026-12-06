@@ -44,3 +44,9 @@
 .animate-fade-in-up {
     animation: fade-in-up 800ms ease-out both;
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-in-up {
+        animation: none;
+    }
+}
