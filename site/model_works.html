@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="school">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>BEDWISE | Simulator</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5"
+          rel="stylesheet" type="text/css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="script.js" defer></script>
+</head>
+
+<body class="min-h-screen flex flex-col bg-base-100 text-base-content">
+
+    <header class="bg-primary text-primary-content">
+        <div class="navbar max-w-6xl mx-auto flex justify-between px-4">
+            <div class="flex-none">
+                <a href="index.html" class="text-xl font-bold">Bedwise</a>
+            </div>
+
+            <div class="dropdown dropdown-end lg:hidden">
+                <button tabindex="0" class="btn btn-ghost">Menu</button>
+                <ul tabindex="0" class="dropdown-content menu bg-base-200 text-base-content rounded-box w-64 z-50 p-2 shadow mt-2">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="simulator.html">Simulator</a></li>
+                    <li><a href="model_works.html">How the Model Works</a></li>
+                    <li><a href="references.html">References, AI Use, and Contributions</a></li>
+                </ul>
+            </div>
+
+            <ul class="menu menu-horizontal hidden lg:flex flex-nowrap whitespace-nowrap ml-auto">
+                <li><a href="index.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">Home</a></li>
+                <li><a href="simulator.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">Simulator</a></li>
+                <li><a href="model_works.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">How the Model Works</a></li>
+                <li><a href="references.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">References, AI Use, and Contributions</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-row gap-4 my-7">
+            <p class="flex-1 text-2xl font-bold tracking-wider">
+                  How the Model Works
+              </p>
+        </div>
+        <div class="flex-1 flex flex-col items-center">
+            <div class="bg-white border border-base-300 border-l-4 border-l-secondary rounded-xl p-6 shadow-sm w-full h-35">
+                <div class="flex flex-col gap-4">
+                    <p class="text-sm font-semibold uppercase tracking-wider">
+                        Patients and families
+                    </p>
+                    <p class="text-base md:text-lg leading-relaxed opacity-90 max-w-3xl">
+                        This is a transparent educational model, not a validated clinical algorithm. Its numbers express contestable ethical assumptions so users can inspect and debate them.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-row gap-4 my-7">
+            <p class="flex-1 text-2xl font-bold tracking-wider">
+                  Calculator
+              </p>
+        </div>
+        <div class="bg-primary text-primary-content rounded-xl p-2 md:p-4 shadow-md animate-fade-in-up">
+          <div class="flex flex-col gap-4">
+              <p class="text-base md:text-lg leading-relaxed opacity-90 max-w-3xl">
+                  indicator score = clamp(0, 100, baseline + sum of all selected rule effects)
+              </p>
+          </div>
+        </div>
+        <section class="mt-10 mb-8" aria-labelledby="rule-map-heading">
+            <h2 id="rule-map-heading" class="text-2xl font-bold tracking-wider mb-5">
+                Rule map
+            </h2>
+            <div class="overflow-x-auto rounded-xl border border-base-300 bg-base-200 shadow-sm">
+                <table class="table w-full text-base-content">
+                    <thead class="bg-primary text-primary-content">
+                        <tr>
+                            <th>Decision</th>
+                            <th>Main positive effect</th>
+                            <th>Main cost or risk</th>
+                            <th>Ethical areas applied</th>
+                        </tr>
+                    </thead>
+                    <tbody class="[&>tr]:border-base-300 [&>tr:nth-child(even)]:bg-accent/35">
+                        <tr class="bg-base-200">
+                            <td>Higher clinical urgency weight</td>
+                            <td>Safety and speed</td>
+                            <td>Can amplify documentation/access bias</td>
+                            <td>AI; equity; professional judgment</td>
+                        </tr>
+                        <tr>
+                            <td>Fairness audit or vulnerability uplift</td>
+                            <td>Equity</td>
+                            <td>More review; contested group definitions</td>
+                            <td>Justice; responsible innovation</td>
+                        </tr>
+                        <tr>
+                            <td>Human review</td>
+                            <td>Safety and accountability</td>
+                            <td>Delay and workload</td>
+                            <td>Professional responsibility; AI oversight</td>
+                        </tr>
+                        <tr>
+                            <td>More data</td>
+                            <td>Context and prediction</td>
+                            <td>Privacy, breach, and energy costs</td>
+                            <td>Digital rights; cybersecurity; sustainability</td>
+                        </tr>
+                        <tr>
+                            <td>Explanation and appeal</td>
+                            <td>Due process and trust</td>
+                            <td>Time and staffing</td>
+                            <td>Rights ethics; governance</td>
+                        </tr>
+                        <tr>
+                            <td>Compute frequency</td>
+                            <td>Freshness</td>
+                            <td>Carbon and monitoring load</td>
+                            <td>Computing sustainability; software development</td>
+                        </tr>
+                        <tr>
+                            <td>Security controls</td>
+                            <td>Confidentiality and resilience</td>
+                            <td>Cost and usability friction</td>
+                            <td>Cybersecurity; professional responsibility</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="mb-8" aria-labelledby="worked-example-heading">
+            <h2 id="worked-example-heading" class="text-2xl font-bold tracking-wider mb-3">
+                Worked example
+            </h2>
+            <p class="text-base md:text-lg leading-relaxed opacity-90 max-w-6xl">
+                Choosing broad linked records raises safety because more clinical context is available, but lowers privacy, security resilience, and sustainability. Adding strong security recovers part of the security score, while data minimization is still stronger for privacy. This is a genuine trade-off, not a single correct answer.
+            </p>
+        </section>
+
+        <section class="mb-8" aria-labelledby="ethical-foundations-heading">
+            <h2 id="ethical-foundations-heading" class="text-2xl font-bold tracking-wider mb-5">
+                Ethical foundations
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <article class="bg-white border border-base-300 rounded-xl p-5 shadow-sm">
+                    <h3 class="text-lg font-semibold text-(--color-heading) mb-4">Utilitarianism</h3>
+                    <p class="leading-relaxed opacity-90">Maximize timely health benefit and efficient bed use, while recognizing that totals can hide unequal burdens.</p>
+                </article>
+                <article class="bg-white border border-base-300 rounded-xl p-5 shadow-sm">
+                    <h3 class="text-lg font-semibold text-(--color-heading) mb-4">Justice and fairness</h3>
+                    <p class="leading-relaxed opacity-90">Protect people who are worst off and test whether rankings systematically disadvantage groups.</p>
+                </article>
+                <article class="bg-white border border-base-300 rounded-xl p-5 shadow-sm">
+                    <h3 class="text-lg font-semibold text-(--color-heading) mb-4">Rights and duty ethics</h3>
+                    <p class="leading-relaxed opacity-90">Preserve privacy, explanation, appeal, human dignity, and the clinician's duty of care.</p>
+                </article>
+                <article class="bg-white border border-base-300 rounded-xl p-5 shadow-sm">
+                    <h3 class="text-lg font-semibold text-(--color-heading) mb-4">Professional responsibility</h3>
+                    <p class="leading-relaxed opacity-90">Document limits, validate performance, secure data, monitor drift, enable incident reporting, and never present the simulator as clinical advice.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="mb-8" aria-labelledby="model-limitations-heading">
+            <h2 id="model-limitations-heading" class="text-2xl font-bold tracking-wider mb-3">
+                Model limitations
+            </h2>
+            <ul class="list-disc pl-6 space-y-1 text-base md:text-lg leading-relaxed opacity-90">
+                <li>Weights are normative teaching choices, not estimates from patient outcomes.</li>
+                <li>The model does not use real patient data or protected attributes.</li>
+                <li>Scores do not prove legality, safety, or fairness.</li>
+                <li>Real deployment requires clinical validation, privacy impact assessment, security testing, ethics review, stakeholder consultation, accessibility testing, and ongoing audit.</li>
+            </ul>
+        </section>
+        
+        
+    </main>
+
+    <footer class="bg-primary text-primary-content mt-8">
+        <p class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-sm opacity-90">
+            Educational rule-based simulation only. It must not be used for real clinical decisions.
+        </p>
+    </footer>
+
+</body>
+</html>
