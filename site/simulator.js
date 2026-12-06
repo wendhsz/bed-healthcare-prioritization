@@ -47,11 +47,16 @@ function calculate() {
 }
 
 function render(scores, notes) {
-    $('indicators').innerHTML = Object.entries(scores).map(([key, value]) => `<div class="indicator"><div class="indicator-head"><span>${labels[key]}</span><span>${value}/100</span></div><div class="indicator-track"><span class="${value < 45 ? 'low' : value < 70 ? 'mid' : 'high'}" style="width:${value}%"></span></div></div>`).join('');
+    const indicators = $('indicators');
+    if (indicators) indicators.innerHTML = Object.entries(scores).map(([key, value]) => {
+        const color = value < 45 ? 'bg-error' : value < 70 ? 'bg-warning' : 'bg-success';
+        return `<div><div class="mb-1 flex items-center justify-between gap-4 font-semibold text-(--color-heading)"><span>${labels[key]}</span><span class="whitespace-nowrap">${value}/100</span></div><div class="h-3 w-full overflow-hidden rounded-full bg-base-300"><span class="block h-full rounded-full ${color}" style="width:${value}%"></span></div></div>`;
+    }).join('');
     const balanced = Math.round((scores.equity + scores.governance + scores.safety + scores.privacy + scores.securityScore + scores.sustainability + scores.efficiency + (100 - scores.load)) / 8);
-    $('overall').textContent = `Balanced policy index: ${balanced}/100. This average is a discussion aid, not a moral verdict; a high average can hide a serious low score.`;
-    $('tradeoffs').innerHTML = notes.slice(0, 6).map(([gain, cost]) => `<div class="tradeoff"><strong>Gains:</strong> ${gain}<br><strong>Costs/risks:</strong> ${cost}</div>`).join('') || '<p>Use the controls to reveal trade-offs.</p>';
-    $('lenses').innerHTML = `<p><span class="ethical-tag">Utilitarianism</span> asks whether total health benefit and speed improve. Current efficiency: <strong>${scores.efficiency}</strong>.</p><p><span class="ethical-tag">Justice / Rawlsian fairness</span> asks whether the least advantaged are protected. Current equity: <strong>${scores.equity}</strong>.</p><p><span class="ethical-tag">Rights and duties</span> stresses privacy, explanation, appeal, and professional accountability. Governance/privacy: <strong>${scores.governance}/${scores.privacy}</strong>.</p>`;
+    const overall = $('overall');
+    if (overall) overall.textContent = `Balanced policy index: ${balanced}/100. This average is a discussion aid, not a moral verdict; a high average can hide a serious low score.`;
+    $('tradeoffs').innerHTML = notes.slice(0, 6).map(([gain, cost]) => `<article class="rounded-lg bg-accent p-4 md:p-5 text-base-content"><p><strong class="text-(--color-heading)">Gains:</strong> ${gain}</p><p><strong class="text-(--color-heading)">Costs/risks:</strong> ${cost}</p></article>`).join('') || '<p>Use the controls to reveal trade-offs.</p>';
+    $('lenses').innerHTML = `<p><span class="inline-block rounded-full bg-accent px-3 py-1 text-sm text-base-content">Utilitarianism</span> asks whether total health benefit and speed improve. Current efficiency: <strong class="text-(--color-heading)">${scores.efficiency}</strong>.</p><p><span class="inline-block rounded-full bg-accent px-3 py-1 text-sm text-base-content">Justice / Rawlsian fairness</span> asks whether the least advantaged are protected. Current equity: <strong class="text-(--color-heading)">${scores.equity}</strong>.</p><p><span class="inline-block rounded-full bg-accent px-3 py-1 text-sm text-base-content">Rights and duties</span> stresses privacy, explanation, appeal, and professional accountability. Governance/privacy: <strong class="text-(--color-heading)">${scores.governance}/${scores.privacy}</strong>.</p>`;
 }
 
 ids.forEach((id) => {
