@@ -1,146 +1,159 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="school">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BEDWISE | Simulator</title>
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="style.css" />
-    <script src="simulator.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulator · Bedwise</title>
+  <meta name="description" content="Choose seven policy decisions for AI-assisted hospital bed allocation and watch seven ethical indicators respond.">
+  <meta name="theme-color" content="#7A2233">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237A2233'/%3E%3Cg fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 24V10M7 20h18v4M25 20v-3a3 3 0 0 0-3-3h-8v6'/%3E%3Ccircle cx='10.5' cy='15.5' r='2'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js" integrity="sha384-hgVFh5YKDMdpcWEjpRqk2kPXOKBH7I9NBCKe3uR6dHKgy/BWPe8kyL01kiYuRn1u" crossorigin="anonymous" defer></script>
+  <script src="model.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="simulator.js" defer></script>
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body class="min-h-screen flex flex-col bg-base-100 text-base-content">
-    <header class="bg-primary text-primary-content">
-        <div class="navbar max-w-6xl mx-auto flex justify-between px-4">
-            <div class="flex-none">
-                <a href="index.html" class="text-xl font-bold">Bedwise</a>
-            </div>
+  <header class="site-header" data-header>
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Bedwise, home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6"/><path d="M3 15h18v4"/><path d="M21 15v-2.5a2.5 2.5 0 0 0-2.5-2.5H11v5"/><circle cx="7" cy="11.5" r="1.8"/></svg></span>
+        <span class="brand-name">Bedwise</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="simulator.html" aria-current="page">Simulator</a>
+        <a href="model_works.html">How the Model Works</a>
+        <a href="references.html">References, AI Use &amp; Contributions</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="simulator.html" aria-current="page">Simulator</a>
+        <a href="model_works.html">How the Model Works</a>
+        <a href="references.html">References, AI Use &amp; Contributions</a>
+      </nav>
+    </div>
+  </header>
 
-            <div class="dropdown dropdown-end lg:hidden">
-                <button tabindex="0" class="btn btn-ghost">Menu</button>
-                <ul tabindex="0" class="dropdown-content menu bg-base-200 text-base-content rounded-box w-64 z-50 p-2 shadow mt-2">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="simulator.html">Simulator</a></li>
-                    <li><a href="model_works.html">How the Model Works</a></li>
-                    <li><a href="references.html">References, AI Use, and Contributions</a></li>
-                </ul>
-            </div>
+  <main id="main" class="sim-page">
+    <section class="page-head page-head-tight" aria-labelledby="page-title">
+      <div class="container">
+        <h1 id="page-title">Bed Prioritization Simulator</h1>
+        <p class="lead">Pick one option for each decision and watch the consequences change. Every indicator starts at 50, and a higher score is better.</p>
+      </div>
+    </section>
 
-            <ul class="menu menu-horizontal hidden lg:flex flex-nowrap whitespace-nowrap ml-auto">
-                <li><a href="index.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">Home</a></li>
-                <li><a href="simulator.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">Simulator</a></li>
-                <li><a href="model_works.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">How the Model Works</a></li>
-                <li><a href="references.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">References, AI Use, and Contributions</a></li>
-            </ul>
-        </div>
-    </header>
-
-    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <section class="mt-10" aria-labelledby="simulator-heading">
-            <h1 id="simulator-heading" class="text-2xl font-bold tracking-wider">Bed Prioritization Simulator</h1>
-            <p class="mt-3 text-sm md:text-base">Change policy choices. Scores update automatically. Higher is better, except resource load, where lower is better.</p>
-        </section>
-
-        <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <section class="h-full w-full rounded-xl border border-base-300 bg-base-200 p-5 md:p-6 shadow-sm animate-fade-in-up" aria-labelledby="decision-variables-heading">
-            <h2 id="decision-variables-heading" class="text-2xl font-bold tracking-wider text-(--color-heading) mb-5">Decision variables</h2>
-
-            <div class="space-y-5">
-                <div>
-                    <label for="urgency" class="block font-semibold text-(--color-heading) mb-3">1. Clinical urgency weight <output id="urgencyOut">49</output>%</label>
-                    <input id="urgency" type="range" min="0" max="100" value="49" class="range range-primary range-sm w-full" />
-                </div>
-
-                <div>
-                    <label for="fairness" class="block font-semibold text-(--color-heading) mb-2">2. Fairness safeguard</label>
-                    <select id="fairness" class="select select-bordered w-full bg-base-100">
-                        <option value="none">None: use clinical data only</option>
-                        <option value="group" selected>Group fairness audit and correction</option>
-                        <option value="vulnerability">Priority uplift for structural vulnerability</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="oversight" class="block font-semibold text-(--color-heading) mb-2">3. Human oversight</label>
-                    <select id="oversight" class="select select-bordered w-full bg-base-100">
-                        <option value="auto">Automatic unless flagged</option>
-                        <option value="review" selected>Clinician reviews top recommendation</option>
-                        <option value="committee">Two-person review for every allocation</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="data" class="block font-semibold text-(--color-heading) mb-2">4. Data scope</label>
-                    <select id="data" class="select select-bordered w-full bg-base-100">
-                        <option value="minimal" selected>Minimum necessary clinical data</option>
-                        <option value="social">Clinical + social vulnerability data</option>
-                        <option value="broad">Broad linked records and history</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="explain" class="block font-semibold text-(--color-heading) mb-2">5. Explainability level</label>
-                    <select id="explain" class="select select-bordered w-full bg-base-100">
-                        <option value="low">Score only</option>
-                        <option value="reason" selected>Patient-level reasons</option>
-                        <option value="full">Reasons + public rule documentation</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="appeal" class="block font-semibold text-(--color-heading) mb-2">6. Appeal pathway</label>
-                    <select id="appeal" class="select select-bordered w-full bg-base-100">
-                        <option value="rapid" selected>Rapid bedside reconsideration</option>
-                        <option value="none">No formal appeal pathway</option>
-                        <option value="independent">Independent review panel</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="compute" class="block font-semibold text-(--color-heading) mb-2">7. Computing mode</label>
-                    <select id="compute" class="select select-bordered w-full bg-base-100">
-                        <option value="realtime">Continuous real-time retraining</option>
-                        <option value="daily" selected>Daily batch scoring</option>
-                        <option value="efficient">Efficient rules, weekly validation</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label for="security" class="block font-semibold text-(--color-heading) mb-2">8. Cybersecurity controls</label>
-                    <select id="security" class="select select-bordered w-full bg-base-100">
-                        <option value="basic">Password + standard logs</option>
-                        <option value="strong" selected>MFA, encryption, role access, monitoring</option>
-                        <option value="hardened">Strong controls + segmented network + drills</option>
-                    </select>
-                </div>
-
-                <button id="reset" type="button" class="btn btn-neutral">Reset defaults</button>
-            </div>
-        </section>
-
-        <section class="h-full w-full rounded-xl border border-base-300 bg-base-200 p-5 md:p-6 shadow-sm animate-fade-in-up" aria-labelledby="consequence-dashboard-heading">
-            <h2 id="consequence-dashboard-heading" class="text-2xl font-bold tracking-wider text-(--color-heading) mb-5">Consequence dashboard</h2>
-            <div id="indicators" class="space-y-4"></div>
-            <p id="overall" class="mt-6 rounded-lg bg-accent p-4 text-base leading-relaxed text-base-content"></p>
-        </section>
+    <!-- Decisions and consequences side by side: every click moves the bars next to it -->
+    <section class="board-section" id="board" aria-label="Decisions and consequences">
+      <div class="container board">
+        <div class="card panel">
+          <div class="panel-head">
+            <h2 class="panel-title" id="dec-title">Decisions <span class="panel-count">(7 variables)</span></h2>
+            <button class="btn btn-ghost btn-sm" type="button" id="reset">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9"/><path d="M2.5 2.5v3h3"/></svg>
+              Reset
+            </button>
+          </div>
+          <div class="dec-list" id="decisions"></div>
         </div>
 
-        <section class="mt-8 w-full rounded-xl border border-base-300 bg-base-200 p-5 md:p-8 shadow-sm animate-fade-in-up" aria-labelledby="gains-losses-heading">
-            <h2 id="gains-losses-heading" class="text-2xl font-bold tracking-wider text-(--color-heading) mb-5">Who gains, who loses?</h2>
+        <div class="board-side">
+          <aside class="card panel dash" id="dashboard" aria-labelledby="dash-title">
+            <div class="panel-head">
+              <h2 class="panel-title" id="dash-title">Consequences <span class="panel-count">(0–100)</span></h2>
+              <span class="dash-status" id="active-count">No draft interactions active</span>
+            </div>
+            <div class="meters" id="meters"></div>
+            <p class="dash-foot"><span class="base-key">Starting value 50 · higher is better</span><a href="#why">Why the scores changed</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-            <div id="tradeoffs" class="space-y-3 text-base md:text-lg leading-relaxed"></div>
-        </section>
+    <section class="section explain-section" id="why" aria-labelledby="why-title">
+      <div class="container explain">
+        <div class="card explain-card">
+          <h2 class="h3" id="why-title">Why the scores changed</h2>
+          <div id="why-body"></div>
+        </div>
+        <div class="card explain-card">
+          <h2 class="h3" id="trade-title">The trade-off</h2>
+          <dl class="tradeoff" id="tradeoff"></dl>
+          <p class="values" id="values-traded"></p>
+        </div>
+      </div>
+    </section>
 
-        <section class="mt-8 w-full rounded-xl border border-base-300 bg-base-200 p-5 md:p-8 shadow-sm animate-fade-in-up" aria-labelledby="ethical-lenses-heading">
-            <h2 id="ethical-lenses-heading" class="text-2xl font-bold tracking-wider text-(--color-heading) mb-5">Selected ethical lenses</h2>
+    <section class="section" id="gains" aria-labelledby="gains-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="gains-title">Who gains, who loses</h2>
+          <p>One card for each decision. Each names who in our 100-bed public hospital gains and who loses under your current choice.</p>
+        </div>
+        <div class="gl-grid" id="gains-list"></div>
+      </div>
+    </section>
 
-            <div id="lenses" class="space-y-4 text-base md:text-lg leading-relaxed"></div>
-        </section>
-    </main>
+    <section class="section" id="interactions" aria-labelledby="ix-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="ix-title">Variable interactions</h2>
+          <p>Some effects appear only when two decisions are made together. These four interactions are drafts for the group to verify. Press “Try this case” to set one up and watch the consequences respond.</p>
+        </div>
+        <div class="grid-2" id="ix-list"></div>
+      </div>
+    </section>
 
-    <footer class="bg-primary text-primary-content mt-8">
-        <p class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-sm opacity-90">Educational rule-based simulation only. It must not be used for real clinical decisions.</p>
-    </footer>
+    <section class="section" id="lenses" aria-labelledby="lenses-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="lenses-title">Ethical lenses</h2>
+          <p>How three ethical theories read the current policy, using the indicators each one cares about most.</p>
+        </div>
+        <div class="grid-3" id="lens-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="breakdown" aria-labelledby="bd-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="bd-title">Score breakdown</h2>
+          <p>Each column shows how one score is built: the starting value, the effect of every chosen option and any active draft interaction. The score is the raw total kept between 0 and 100.</p>
+        </div>
+        <div class="breakdown">
+          <div class="table-wrap">
+            <table class="data" id="breakdown-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="sr-only" id="sr-status" aria-live="polite"></p>
+  </main>
+
+  <div class="mini-dash" id="mini-dash"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="model_works.html">How the Model Works</a>
+        <a href="references.html">References, AI Use &amp; Contributions</a>
+      </nav>
+      <div class="footer-bottom">
+        <span>IS 201 · Technology and Society Ethics Simulator · Healthcare prioritization</span>
+        <span>Group: ethical.exe</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

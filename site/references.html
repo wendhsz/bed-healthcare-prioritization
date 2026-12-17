@@ -1,89 +1,168 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="school">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BEDWISE | References</title>
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>References, AI Use &amp; Contributions · Bedwise</title>
+  <meta name="description" content="Sources, AI use disclosure and the contribution log for the Bedwise ethics simulator.">
+  <meta name="theme-color" content="#7A2233">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237A2233'/%3E%3Cg fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 24V10M7 20h18v4M25 20v-3a3 3 0 0 0-3-3h-8v6'/%3E%3Ccircle cx='10.5' cy='15.5' r='2'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body class="min-h-screen flex flex-col bg-base-100 text-base-content">
-    <header class="bg-primary text-primary-content">
-        <div class="navbar max-w-6xl mx-auto flex justify-between px-4">
-            <div class="flex-none">
-                <a href="index.html" class="text-xl font-bold">Bedwise</a>
-            </div>
+  <header class="site-header" data-header>
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Bedwise, home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6"/><path d="M3 15h18v4"/><path d="M21 15v-2.5a2.5 2.5 0 0 0-2.5-2.5H11v5"/><circle cx="7" cy="11.5" r="1.8"/></svg></span>
+        <span class="brand-name">Bedwise</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="model_works.html">How the Model Works</a>
+        <a href="references.html" aria-current="page">References, AI Use &amp; Contributions</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="model_works.html">How the Model Works</a>
+        <a href="references.html" aria-current="page">References, AI Use &amp; Contributions</a>
+      </nav>
+    </div>
+  </header>
 
-            <div class="dropdown dropdown-end lg:hidden">
-                <button tabindex="0" class="btn btn-ghost">Menu</button>
-                <ul tabindex="0" class="dropdown-content menu bg-base-200 text-base-content rounded-box w-64 z-50 p-2 shadow mt-2">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="simulator.html">Simulator</a></li>
-                    <li><a href="model_works.html">How the Model Works</a></li>
-                    <li><a href="references.html">References, AI Use, and Contributions</a></li>
-                </ul>
-            </div>
+  <main id="main">
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="container">
+        <h1 id="page-title">References, AI Use, and Contributions</h1>
+        <p class="lead">Where our rules and arguments come from, how AI tools were used to build this site, and who did what.</p>
+      </div>
+    </section>
 
-            <ul class="menu menu-horizontal hidden lg:flex flex-nowrap whitespace-nowrap ml-auto">
-                <li><a href="index.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">Home</a></li>
-                <li><a href="simulator.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">Simulator</a></li>
-                <li><a href="model_works.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">How the Model Works</a></li>
-                <li><a href="references.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">References, AI Use, and Contributions</a></li>
-            </ul>
+    <!-- References -->
+    <section class="section" id="references" aria-labelledby="refs-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="refs-title">References</h2>
         </div>
-    </header>
 
-    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <section class="bg-primary text-primary-content rounded-xl p-6 md:p-10 shadow-md animate-fade-in-up" aria-labelledby="page-title">
-            <p class="text-sm font-semibold uppercase tracking-wider">BEDWISE Ethics Simulator</p>
-            <h1 id="page-title" class="text-3xl md:text-4xl font-bold leading-tight mt-3">References, AI Use, and Contributions</h1>
-        </section>
+        <h3 class="ref-group">From our research document</h3>
+        <ol class="refs">
+          <li>World Health Organization. (2021). <em>Ethics and governance of artificial intelligence for health: WHO guidance</em>. World Health Organization. <a href="https://www.who.int/publications/i/item/9789240029200">https://www.who.int/publications/i/item/9789240029200</a></li>
+          <li>World Health Organization. (n.d.). <em>Interagency Integrated Triage Tool</em>. <a href="https://www.who.int/tools/triage">https://www.who.int/tools/triage</a></li>
+          <li>World Medical Association. (2025). <em>WMA statement on artificial and augmented intelligence in medical care</em>. <a href="https://www.wma.net/policies-post/wma-statement-on-artificial-and-augmented-intelligence-in-medical-care/">https://www.wma.net/policies-post/wma-statement-on-artificial-and-augmented-intelligence-in-medical-care/</a></li>
+          <li>Republic of the Philippines. (2019). <em>Republic Act No. 11223: Universal Health Care Act</em>. Supreme Court E-Library. <a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/86448">https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/86448</a></li>
+          <li>Republic of the Philippines. (2012). <em>Republic Act No. 10173: Data Privacy Act of 2012</em>. National Privacy Commission. <a href="https://privacy.gov.ph/data-privacy-act/">https://privacy.gov.ph/data-privacy-act/</a></li>
+          <li>Republic of the Philippines. (2017). <em>Republic Act No. 10932: An act strengthening the Anti-Hospital Deposit Law</em>. Supreme Court E-Library. <a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/78459">https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/78459</a></li>
+        </ol>
 
-        <section class="mt-10" aria-labelledby="references-heading">
-            <h2 id="references-heading" class="text-2xl font-bold tracking-wider mb-5">References</h2>
-            <ol class="list-decimal pl-6 space-y-3 text-base md:text-lg leading-relaxed">
-                <li>World Health Organization. <a class="text-primary underline underline-offset-2 hover:text-(--color-primary-hover)" href="https://www.who.int/publications/i/item/9789240029200">Ethics and governance of artificial intelligence for health</a> (2021).</li>
-                <li>UNESCO. <a class="text-primary underline underline-offset-2 hover:text-(--color-primary-hover)" href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">Recommendation on the Ethics of Artificial Intelligence</a> (adopted 2021).</li>
-                <li>National Privacy Commission. <a class="text-primary underline underline-offset-2 hover:text-(--color-primary-hover)" href="https://privacy.gov.ph/data-privacy-act/">Republic Act No. 10173, Data Privacy Act of 2012</a>.</li>
-                <li>Supreme Court E-Library. <a class="text-primary underline underline-offset-2 hover:text-(--color-primary-hover)" href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/86448">Republic Act No. 11223, Universal Health Care Act</a> (2019).</li>
-                <li>Association for Computing Machinery. <a class="text-primary underline underline-offset-2 hover:text-(--color-primary-hover)" href="https://www.acm.org/code-of-ethics">ACM Code of Ethics and Professional Conduct</a> (2018).</li>
-                <li>National Institute of Standards and Technology. <a class="text-primary underline underline-offset-2 hover:text-(--color-primary-hover)" href="https://airc.nist.gov/airmf-resources/airmf/">AI Risk Management Framework 1.0</a> (2023).</li>
-                <li>Green Software Foundation. <a class="text-primary underline underline-offset-2 hover:text-(--color-primary-hover)" href="https://carbon-aware-sdk.greensoftware.foundation/docs/overview">Carbon Aware SDK overview</a>.</li>
-            </ol>
-        </section>
+        <h3 class="ref-group">Also used on this site</h3>
+        <ol class="refs" start="7">
+          <li>UNESCO. (2021). <em>Recommendation on the ethics of artificial intelligence</em>. <a href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">https://www.unesco.org/en/artificial-intelligence/recommendation-ethics</a></li>
+          <li>Association for Computing Machinery. (2018). <em>ACM code of ethics and professional conduct</em>. <a href="https://www.acm.org/code-of-ethics">https://www.acm.org/code-of-ethics</a></li>
+          <li>National Institute of Standards and Technology. (2023). <em>Artificial intelligence risk management framework (AI RMF 1.0)</em>. <a href="https://airc.nist.gov/airmf-resources/airmf/">https://airc.nist.gov/airmf-resources/airmf/</a></li>
+          <li>Green Software Foundation. (n.d.). <em>Carbon Aware SDK overview</em>. <a href="https://carbon-aware-sdk.greensoftware.foundation/docs/overview">https://carbon-aware-sdk.greensoftware.foundation/docs/overview</a></li>
+          <li><span class="ph">[Placeholder: more sources: author, title, year, link]</span></li>
+        </ol>
+      </div>
+    </section>
 
-        <section class="mt-10" aria-labelledby="ai-use-heading">
-            <h2 id="ai-use-heading" class="text-2xl font-bold tracking-wider mb-5">AI use disclosure</h2>
-            <div class="bg-white border border-base-300 rounded-xl p-6 shadow-sm space-y-4 text-base md:text-lg leading-relaxed animate-fade-in-up">
-                <p><strong class="text-(--color-heading)">Tool used:</strong> Microsoft Copilot.</p>
-                <p><strong class="text-(--color-heading)">How it was used:</strong> brainstorming the scenario structure, drafting interface text, proposing transparent rule weights, generating initial HTML/CSS/JavaScript, and editing explanations.</p>
-                <p><strong class="text-(--color-heading)">Human verification:</strong> Group members must test every control, inspect formulas, verify sources, revise ethical claims, replace placeholders, and accept responsibility for the submitted work. No real patient data was provided to the AI.</p>
-                <p><strong class="text-(--color-heading)">Limits:</strong> AI-generated rules are not clinically validated. The group should describe the tool's role honestly according to course policy.</p>
-            </div>
-        </section>
+    <!-- AI use -->
+    <section class="section" id="ai-use" aria-labelledby="ai-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="ai-title">Declaration of AI use</h2>
+        </div>
+        <dl class="disclosure">
+          <div>
+            <dt>Tools used</dt>
+            <dd>Microsoft Copilot; Claude (Anthropic).</dd>
+          </div>
+          <div>
+            <dt>How Copilot was used</dt>
+            <dd>Brainstorming the scenario structure, drafting interface text, proposing transparent rule weights, generating initial HTML/CSS/JavaScript, and editing explanations.</dd>
+          </div>
+          <div>
+            <dt>How Claude was used</dt>
+            <dd>Running and testing the website; adding the team photos; adding placeholder sections for the remaining requirements; redesigning the site's layout, fonts, colours and animations; rebuilding the simulator and the How the Model Works page from the group's data document; drafting the four variable interactions (marked as drafts on the site), the justification of each decision's rules, the note on how the effect sizes were set, the one-line option descriptions, the who-gains and who-loses lines and the added stakeholder rows, all for the group to verify; analysing the effect table and suggesting the ten effects revised on 17 December 2026; and preparing an ideas worksheet to help the group write its own justifications. <span class="ph">[Placeholder: anything else Claude is used for]</span></dd>
+          </div>
+          <div>
+            <dt>Human verification</dt>
+            <dd><span class="ph">[Placeholder: how your group checked the AI outputs]</span> No real patient data was provided to the AI.</dd>
+          </div>
+          <div>
+            <dt>Limits</dt>
+            <dd>The rules are not clinically validated. The four interactions, the rule justifications, the note on how the effect sizes were set, the option descriptions, the gains and losses lines and the added stakeholder rows were drafted by Claude and are not yet verified by the group. <span class="ph">[Placeholder: other limits of the AI-assisted parts]</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
-        <section class="mt-10" aria-labelledby="contribution-heading">
-            <h2 id="contribution-heading" class="text-2xl font-bold tracking-wider mb-5">Contribution log</h2>
-            <div class="overflow-x-auto rounded-xl border border-base-300 bg-base-200 shadow-sm">
-                <table class="table w-full text-base-content">
-                    <thead class="bg-primary text-primary-content">
-                        <tr><th>Member</th><th>Role</th><th>Specific outputs</th><th>Approx. share</th></tr>
-                    </thead>
-                    <tbody class="[&>tr]:border-base-300 [&>tr:nth-child(even)]:bg-accent/35">
-                        <tr class="bg-base-200"><td>[FULL NAME 1]</td><td>Research lead</td><td>Sources, Philippine context, ethics review</td><td>__%</td></tr>
-                        <tr><td>[FULL NAME 2]</td><td>Development lead</td><td>Interface, calculations, testing</td><td>__%</td></tr>
-                        <tr><td>[FULL NAME 3]</td><td>Presentation lead</td><td>Script, video, accessibility/content check</td><td>__%</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="mt-3 text-sm md:text-base">The shares should total 100%. Change roles to reflect actual work, not planned work.</p>
-        </section>
-    </main>
+    <!-- Contributions -->
+    <section class="section" id="contributions" aria-labelledby="contrib-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="contrib-title">Who did what</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th scope="col">Member</th><th scope="col">Role</th><th scope="col">Specific outputs</th><th scope="col" class="num">Approx. share</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">John C. Balagtas</th><td><span class="ph">[Placeholder: role]</span></td><td>YouTube video editing (Dec 18–19 in the group timeline). <span class="ph">[Placeholder: other contributions]</span></td><td class="num"><span class="ph">[Placeholder: __%]</span></td></tr>
+              <tr><th scope="row">Alnie Marie Arban</th><td><span class="ph">[Placeholder: role]</span></td><td><span class="ph">[Placeholder: specific contributions]</span></td><td class="num"><span class="ph">[Placeholder: __%]</span></td></tr>
+              <tr><th scope="row">Mary Jane S. Santos</th><td><span class="ph">[Placeholder: role]</span></td><td><span class="ph">[Placeholder: specific contributions]</span></td><td class="num"><span class="ph">[Placeholder: __%]</span></td></tr>
+              <tr><th scope="row">Russel Owen Abrahan</th><td><span class="ph">[Placeholder: role]</span></td><td><span class="ph">[Placeholder: specific contributions]</span></td><td class="num"><span class="ph">[Placeholder: __%]</span></td></tr>
+              <tr><th scope="row">Wendy Anjanette Fabellore</th><td><span class="ph">[Placeholder: role]</span></td><td><span class="ph">[Placeholder: specific contributions]</span></td><td class="num"><span class="ph">[Placeholder: __%]</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted table-note">The shares should total 100%. Roles should reflect actual work, not planned work.</p>
+      </div>
+    </section>
 
-    <footer class="bg-primary text-primary-content mt-8">
-        <p class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-sm opacity-90">Educational rule-based simulation only. It must not be used for real clinical decisions.</p>
-    </footer>
+    <!-- Timeline -->
+    <section class="section" id="timeline" aria-labelledby="timeline-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="timeline-title">Project timeline</h2>
+          <p>From our planning document.</p>
+        </div>
+        <ol class="timeline">
+          <li><strong>Dec 4</strong><span>Variables, weights, decisions and research</span></li>
+          <li><strong>Dec 5–6</strong><span>Website development</span></li>
+          <li><strong>Dec 7–8</strong><span>User acceptance testing</span></li>
+          <li><strong>Dec 9–12</strong><span>Website cleanup and research</span></li>
+          <li><strong>Dec 13–17</strong><span>YouTube video recording (landscape)</span></li>
+          <li><strong>Dec 18–19</strong><span>YouTube video editing (John)</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="model_works.html">How the Model Works</a>
+        <a href="references.html">References, AI Use &amp; Contributions</a>
+      </nav>
+      <div class="footer-bottom">
+        <span>IS 201 · Technology and Society Ethics Simulator · Healthcare prioritization</span>
+        <span>Group: ethical.exe</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

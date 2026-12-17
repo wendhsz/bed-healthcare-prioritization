@@ -1,231 +1,198 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="school">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>BEDWISE | Simulator</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5"
-          rel="stylesheet" type="text/css" />
-
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <link rel="stylesheet" href="style.css" />
-
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bedwise · Who gets the next hospital bed?</title>
+  <meta name="description" content="An ethics simulator on AI-assisted bed prioritization in a Philippine public hospital. IS 201 Technology and Society final project.">
+  <meta name="theme-color" content="#7A2233">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237A2233'/%3E%3Cg fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 24V10M7 20h18v4M25 20v-3a3 3 0 0 0-3-3h-8v6'/%3E%3Ccircle cx='10.5' cy='15.5' r='2'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js" integrity="sha384-hgVFh5YKDMdpcWEjpRqk2kPXOKBH7I9NBCKe3uR6dHKgy/BWPe8kyL01kiYuRn1u" crossorigin="anonymous" defer></script>
+  <script src="model.js" defer></script>
+  <script src="site.js" defer></script>
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body class="min-h-screen flex flex-col bg-base-100 text-base-content">
+  <header class="site-header" data-header>
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Bedwise, home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6"/><path d="M3 15h18v4"/><path d="M21 15v-2.5a2.5 2.5 0 0 0-2.5-2.5H11v5"/><circle cx="7" cy="11.5" r="1.8"/></svg></span>
+        <span class="brand-name">Bedwise</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="model_works.html">How the Model Works</a>
+        <a href="references.html">References, AI Use &amp; Contributions</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <nav aria-label="Mobile">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="model_works.html">How the Model Works</a>
+        <a href="references.html">References, AI Use &amp; Contributions</a>
+      </nav>
+    </div>
+  </header>
 
-    <header class="bg-primary text-primary-content">
-        <div class="navbar max-w-6xl mx-auto flex justify-between px-4">
-            <div class="flex-none">
-                <a href="index.html" class="text-xl font-bold">Bedwise</a>
-            </div>
+  <main id="main">
+    <article class="essay" aria-labelledby="essay-title">
+      <div class="container essay-grid">
+      <header class="essay-head">
+        <p class="essay-kicker">IS 201 · Technology and Society Ethics Simulator · Healthcare prioritization</p>
+        <h1 id="essay-title">Proposed Scenario</h1>
+        <p class="essay-dek">Who gets the next hospital bed? Explore how an AI system could help healthcare professionals allocate limited beds in a Philippine public hospital, and see the ethical trade-offs that each policy choice creates.</p>
+        <p class="essay-byline">By ethical.exe: John C. Balagtas, Alnie Marie Arban, Mary Jane S. Santos, Russel Owen Abrahan and Wendy Anjanette Fabellore</p>
+      </header>
 
-            <div class="dropdown dropdown-end lg:hidden">
-                <button tabindex="0" class="btn btn-ghost">Menu</button>
-                <ul tabindex="0" class="dropdown-content menu bg-base-200 text-base-content rounded-box w-64 z-50 p-2 shadow mt-2">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="simulator.html">Simulator</a></li>
-                    <li><a href="model_works.html">How the Model Works</a></li>
-                    <li><a href="references.html">References, AI Use, and Contributions</a></li>
-                </ul>
-            </div>
+      <div class="essay-body">
+        <p>Public hospitals in the Philippines may face situations where the demand for inpatient care exceeds available hospital beds. Healthcare professionals must make difficult decisions about which patients should be admitted first while considering medical urgency, patient vulnerability, resource availability, and fairness.</p>
+        <p>The proposed simulator explores how an artificial intelligence (AI) system could assist healthcare professionals in allocating limited hospital beds. While AI may improve operational efficiency and consistency, its implementation also raises ethical concerns regarding algorithmic bias, socioeconomic discrimination, patient privacy, transparency, accountability, and environmental sustainability.</p>
 
-            <ul class="menu menu-horizontal hidden lg:flex flex-nowrap whitespace-nowrap ml-auto">
-                <li><a href="index.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">Home</a></li>
-                <li><a href="simulator.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">Simulator</a></li>
-                <li><a href="model_works.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">How the Model Works</a></li>
-                <li><a href="references.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">References, AI Use, and Contributions</a></li>
-            </ul>
-        </div>
-    </header>
-
-    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="bg-primary text-primary-content rounded-xl p-6 md:p-10 shadow-md animate-fade-in-up">
-          <div class="flex flex-col gap-4">
-              <p class="text-sm font-semibold uppercase tracking-wider">
-                  Technology and Society · Ethics Simulator
-              </p>
-
-              <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
-                  Who gets the next hospital bed?
-              </h1>
-
-              <p class="text-base md:text-lg leading-relaxed opacity-90 max-w-3xl">
-                  Explore how AI-assisted bed prioritization can improve speed
-                  while creating difficult choices about fairness, accountability,
-                  privacy, safety, and environmental cost.
-              </p>
-
-              <div class="mt-2 flex justify-end">
-                  <a href="simulator.html" class="btn btn-secondary px-6 text-white/80 hover:-translate-y-1 transition-transform duration-300 ease-in-out">
-                      Open Simulator
-                  </a>
-              </div>
+        <aside class="callout" aria-label="Try the simulator">
+          <p><strong>Try it yourself.</strong> Make <span data-count="variables">7</span> policy decisions for a <span data-count="beds">100</span>-bed public hospital and see how <span data-count="indicators">7</span> ethical indicators respond.</p>
+          <div class="callout-actions">
+            <a class="btn btn-primary" href="simulator.html">Open the simulator</a>
+            <a class="btn btn-ghost" href="model_works.html">How the model works</a>
           </div>
+        </aside>
+
+        <h2 id="support">Decision support, not decision maker</h2>
+        <p>The proposed simulator is a decision-support tool rather than an autonomous decision-maker. It organizes relevant clinical factors, calculates a transparent priority score, and helps staff match patients to clinically appropriate beds. Emergency triage and professional clinical judgment take precedence over the calculated score.</p>
+
+        <h2 id="hospital">Ethical decision-support model for a 100-bed public hospital</h2>
+        <p>This project examines an ethical bed-prioritization system for a 100-bed public hospital. When available beds are insufficient, the system uses patient information, clinical urgency, severity of illness, risk of deterioration, and bed suitability to support allocation decisions. It aims to promote fairness, transparency, and accountability while ensuring that qualified healthcare professionals retain final decision-making authority.</p>
+        <figure class="figure">
+          <figcaption class="figure-cap"><strong>Figure 1.</strong> Proposed allocation of <span data-count="beds">100</span> beds across <span data-count="bed-categories">8</span> categories.</figcaption>
+          <ol class="bars" data-render="beds"></ol>
+          <details class="table-toggle">
+            <summary>View as a table</summary>
+            <div class="table-wrap"><table class="data" data-render="beds-table"></table></div>
+          </details>
+        </figure>
+        <p>The allocation is flexible. Beds may be reassigned according to demand, but specialized beds should be used only when appropriate staffing, equipment, infrastructure, and infection-control measures are available.</p>
+        <p>The five clinical factors behind each patient's priority score, and their weights, are set out in <a href="model_works.html#factors">How the Model Works</a>.</p>
+
+        <h2 id="decisions">Decisions and consequences</h2>
+        <h3><span data-count="variables">7</span> decision variables</h3>
+        <ol class="plain-list" data-render="variables"></ol>
+        <h3><span data-count="indicators">7</span> consequence indicators</h3>
+        <ul class="plain-list" data-render="indicators"></ul>
+
+        <h2 id="stakeholders">Affected stakeholders</h2>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th scope="col">Stakeholder</th><th scope="col">Needs and risks</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Patients and families</th><td>Need timely care, understandable reasons, privacy, and a fair appeal.</td></tr>
+              <tr><th scope="row">Critically ill patients</th><td>Need a bed before their condition worsens; a delay can mean death or lasting harm.</td></tr>
+              <tr><th scope="row">Disadvantaged patients</th><td>Face barriers to care that a clinical score may miss; most at risk when bias goes unchecked.</td></tr>
+              <tr><th scope="row">Doctors and nurses</th><td>Keep final authority over each admission; need time to review the AI and explain decisions.</td></tr>
+              <tr><th scope="row">Hospital management</th><td>Must keep 100 beds moving within a public budget; pays for audits, appeals and new hardware.</td></tr>
+              <tr><th scope="row">The community and environment</th><td>Need to trust that beds are given out fairly; bear the energy the hospital's computing uses.</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="flex flex-row gap-4 my-15">
-            <p class="flex-1 text-2xl font-bold tracking-wider">
-                  The Team
-              </p>
+
+        <h2 id="team">Group members</h2>
+        <ul class="team-grid">
+          <li class="member">
+            <img class="avatar" src="img/john-balagtas.jpg" alt="Photo of John C. Balagtas" width="168" height="168" loading="lazy">
+            <h3>John C. Balagtas</h3>
+            <p>Contributor</p>
+          </li>
+          <li class="member">
+            <img class="avatar" src="img/alnie.jpg" alt="Photo of Alnie Marie Arban" width="168" height="168" loading="lazy">
+            <h3>Alnie Marie Arban</h3>
+            <p>Contributor</p>
+          </li>
+          <li class="member">
+            <img class="avatar" src="img/mary-jane-santos.jpg" alt="Photo of Mary Jane S. Santos" width="168" height="168" loading="lazy">
+            <h3>Mary Jane S. Santos</h3>
+            <p>Contributor</p>
+          </li>
+          <li class="member">
+            <!-- To add the photo, replace the next line with:
+                 <img class="avatar" src="img/russel.jpg" alt="Photo of Russel Owen Abrahan" width="168" height="168" loading="lazy"> -->
+            <div class="avatar avatar-ph" role="img" aria-label="Photo placeholder for Russel Owen Abrahan">R</div>
+            <h3>Russel Owen Abrahan</h3>
+            <p>Contributor</p>
+            <p><span class="ph">[Placeholder: photo]</span></p>
+          </li>
+          <li class="member">
+            <!-- To add the photo, replace the next line with:
+                 <img class="avatar" src="img/wendy.jpg" alt="Photo of Wendy Anjanette Fabellore" width="168" height="168" loading="lazy"> -->
+            <div class="avatar avatar-ph" role="img" aria-label="Photo placeholder for Wendy Anjanette Fabellore">W</div>
+            <h3>Wendy Anjanette Fabellore</h3>
+            <p>Contributor</p>
+            <p><span class="ph">[Placeholder: photo]</span></p>
+          </li>
+        </ul>
+
+        <h2 id="video">Presentation and demo</h2>
+        <p class="essay-note">Our presentation and a live demo of the simulator.</p>
+        <!-- To embed the video, put its YouTube ID in data-youtube-id below, for example data-youtube-id="VIDEO_ID".
+             site.js then replaces the placeholder with the player. -->
+        <div class="video" data-youtube-id="">
+          <p class="video-empty"><span class="ph">[Placeholder: YouTube video]</span></p>
         </div>
-        <div class="flex flex-row gap-4 my-15">
-            <div class="flex-1 flex flex-col items-center">
-                <img src="./img/placeholder.png"
-                    class="w-32 h-32 rounded-full object-cover"
-                    alt="Contributor">
+      </div>
 
-                <h3 class="text-lg font-semibold mt-3">Member Name</h3>
-                <p class="text-sm">Contributor</p>
-            </div>
-            <div class="flex-1 flex flex-col items-center">
-                <img src="./img/placeholder.png"
-                    class="w-32 h-32 rounded-full object-cover"
-                    alt="Contributor">
-
-                <h3 class="text-lg font-semibold mt-3">Member Name</h3>
-                <p class="text-sm">Contributor</p>
-            </div>
-            <div class="flex-1 flex flex-col items-center">
-                <img src="./img/placeholder.png"
-                    class="w-32 h-32 rounded-full object-cover"
-                    alt="Contributor">
-
-                <h3 class="text-lg font-semibold mt-3">Member Name</h3>
-                <p class="text-sm">Contributor</p>
-            </div>
-            <div class="flex-1 flex flex-col items-center">
-                <img src="./img/placeholder.png"
-                    class="w-32 h-32 rounded-full object-cover"
-                    alt="Contributor">
-
-                <h3 class="text-lg font-semibold mt-3">Member Name</h3>
-                <p class="text-sm">Contributor</p>
-            </div>
-            <div class="flex-1 flex flex-col items-center">
-                <img src="./img/placeholder.png"
-                    class="w-32 h-32 rounded-full object-cover"
-                    alt="Contributor">
-
-                <h3 class="text-lg font-semibold mt-3">Member Name</h3>
-                <p class="text-sm">Contributor</p>
-            </div>
+      <aside class="essay-aside" aria-label="About this project">
+        <div class="aside-inner">
+          <section class="infobox" aria-labelledby="about-title">
+            <h2 id="about-title">About this project</h2>
+            <dl>
+              <div><dt>Course</dt><dd>IS 201</dd></div>
+              <div><dt>Project</dt><dd>Technology and Society Ethics Simulator</dd></div>
+              <div><dt>Scenario</dt><dd>Healthcare prioritization</dd></div>
+              <div><dt>Group</dt><dd>ethical.exe</dd></div>
+              <div><dt>Hospital</dt><dd><span data-count="beds">100</span> beds</dd></div>
+              <div><dt>Decisions</dt><dd><span data-count="variables">7</span></dd></div>
+              <div><dt>Indicators</dt><dd><span data-count="indicators">7</span></dd></div>
+              <div><dt>Interactions</dt><dd><span data-count="interactions">4</span> drafts</dd></div>
+            </dl>
+          </section>
+          <nav class="toc" aria-labelledby="toc-title">
+            <h2 id="toc-title">On this page</h2>
+            <ol>
+              <li><a href="#essay-title">Proposed Scenario</a></li>
+              <li><a href="#support">Decision support, not decision maker</a></li>
+              <li><a href="#hospital">Ethical decision-support model for a 100-bed public hospital</a></li>
+              <li><a href="#decisions">Decisions and consequences</a></li>
+              <li><a href="#stakeholders">Affected stakeholders</a></li>
+              <li><a href="#team">Group members</a></li>
+              <li><a href="#video">Presentation and demo</a></li>
+            </ol>
+          </nav>
         </div>
-        <div class="flex flex-row gap-4 my-15">
-            <p class="flex-1 text-2xl font-bold tracking-wider">
-                  Scenario overview
-              </p>
-        </div>
-        <div class="flex flex-row gap-4 my-15">
-            <div class="flex-1 flex flex-col items-center">
-                <div class="bg-secondary text-primary-content rounded-xl p-6 md:p-4 shadow-md animate-fade-in-up w-full h-60">
-                    <div class="flex flex-col gap-4">
-                        <p class="text-sm font-semibold uppercase tracking-wider">
-                            The case
-                        </p>
-                        <p class="text-base md:text-lg leading-relaxed opacity-90 max-w-3xl">
-                            A public hospital has fewer beds than patients who may benefit. A decision-support system ranks patients, but a licensed clinician remains responsible for the final allocation.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="flex-1 flex flex-col items-center">
-                <div class="bg-secondary text-primary-content rounded-xl p-6 md:p-4 shadow-md animate-fade-in-up w-full h-60">
-                    <div class="flex flex-col gap-4">
-                        <p class="text-sm font-semibold uppercase tracking-wider">
-                            Why it matters
-                        </p>
+      </aside>
+      </div>
+    </article>
+  </main>
 
-
-                        <p class="text-base md:text-lg leading-relaxed opacity-90 max-w-3xl">
-                            Bed access affects survival, recovery, waiting time, public trust, worker workload, and equal access to publicly funded care. A fast model can still reproduce historical disadvantage.
-                        </p>
-
-                    </div>
-                </div>
-            </div>
-            <div class="flex-1 flex flex-col items-center">
-                <div class="bg-secondary text-primary-content rounded-xl p-6 md:p-4 shadow-md animate-fade-in-up w-full h-60">
-                    <div class="flex flex-col gap-4">
-                        <p class="text-sm font-semibold uppercase tracking-wider">
-                            Central ethical tension
-                        </p>
-
-
-                        <p class="text-base md:text-lg leading-relaxed opacity-90 max-w-3xl">
-                            Should the hospital maximize immediate clinical benefit, protect vulnerable groups, respect arrival order, or preserve human discretion? Every policy helps some values while burdening others.
-                        </p>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="flex flex-row gap-4 my-15">
-            <p class="flex-1 text-2xl font-bold tracking-wider">
-                Affected Stakeholders
-            </p>
-        </div>
-        <div class="flex flex-row gap-4 my-15">
-            <div class="flex-1 flex flex-col items-center">
-                <div class="bg-white border border-base-300 border-l-4 border-l-primary rounded-xl p-6 shadow-sm w-full h-62 animate-fade-in-up">
-                    <div class="flex flex-col gap-4">
-                        <p class="text-sm font-semibold uppercase tracking-wider">
-                            Patients and families
-                        </p>
-                        <p class="text-base md:text-lg leading-relaxed opacity-90 max-w-3xl">
-                            Need timely care, understandable reasons, privacy, and a fair appeal.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="flex-1 flex flex-col items-center">
-                <div class="bg-white border border-base-300 border-l-4 border-l-primary rounded-xl p-6 shadow-sm w-full h-62 animate-fade-in-up">
-                    <div class="flex flex-col gap-4">
-                        <p class="text-sm font-semibold uppercase tracking-wider">
-                            Patients and families
-                        </p>
-                        <p class="text-base md:text-lg leading-relaxed opacity-90 max-w-3xl">
-                            Need timely care, understandable reasons, privacy, and a fair appeal.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="flex-1 flex flex-col items-center">
-                <div class="bg-white border border-base-300 border-l-4 border-l-primary rounded-xl p-6 shadow-sm w-full h-62 animate-fade-in-up">
-                    <div class="flex flex-col gap-4">
-                        <p class="text-sm font-semibold uppercase tracking-wider">
-                            Patients and families
-                        </p>
-                        <p class="text-base md:text-lg leading-relaxed opacity-90 max-w-3xl">
-                            Need timely care, understandable reasons, privacy, and a fair appeal.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="flex flex-row gap-4 my-15">
-            <p class="flex-1 text-2xl font-bold tracking-wider">
-                Prentation and Demo
-            </p>
-        </div>
-        <div class="w-full aspect-video rounded-xl overflow-hidden shadow-md">
-            <iframe
-                class="w-full h-full"
-                src="https://www.youtube.com/embed/VIDEO_ID"
-                title="YouTube video player"
-                allowfullscreen>
-            </iframe>
-        </div>
-    </main>
-
-    <footer class="bg-primary text-primary-content mt-8">
-        <p class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-sm opacity-90">
-            Educational rule-based simulation only. It must not be used for real clinical decisions.
-        </p>
-    </footer>
-
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="model_works.html">How the Model Works</a>
+        <a href="references.html">References, AI Use &amp; Contributions</a>
+      </nav>
+      <div class="footer-bottom">
+        <span>IS 201 · Technology and Society Ethics Simulator · Healthcare prioritization</span>
+        <span>Group: ethical.exe</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,192 +1,233 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="school">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>BEDWISE | Simulator</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5"
-          rel="stylesheet" type="text/css" />
-
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <link rel="stylesheet" href="style.css" />
-
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the Model Works · Bedwise</title>
+  <meta name="description" content="Every rule, effect size, interaction and assumption behind the Bedwise bed-prioritization ethics simulator.">
+  <meta name="theme-color" content="#7A2233">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237A2233'/%3E%3Cg fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 24V10M7 20h18v4M25 20v-3a3 3 0 0 0-3-3h-8v6'/%3E%3Ccircle cx='10.5' cy='15.5' r='2'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js" integrity="sha384-hgVFh5YKDMdpcWEjpRqk2kPXOKBH7I9NBCKe3uR6dHKgy/BWPe8kyL01kiYuRn1u" crossorigin="anonymous" defer></script>
+  <script src="model.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="rules.js" defer></script>
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<body class="min-h-screen flex flex-col bg-base-100 text-base-content">
+  <header class="site-header" data-header>
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="Bedwise, home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6"/><path d="M3 15h18v4"/><path d="M21 15v-2.5a2.5 2.5 0 0 0-2.5-2.5H11v5"/><circle cx="7" cy="11.5" r="1.8"/></svg></span>
+        <span class="brand-name">Bedwise</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="model_works.html" aria-current="page">How the Model Works</a>
+        <a href="references.html">References, AI Use &amp; Contributions</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="model_works.html" aria-current="page">How the Model Works</a>
+        <a href="references.html">References, AI Use &amp; Contributions</a>
+      </nav>
+    </div>
+  </header>
 
-    <header class="bg-primary text-primary-content">
-        <div class="navbar max-w-6xl mx-auto flex justify-between px-4">
-            <div class="flex-none">
-                <a href="index.html" class="text-xl font-bold">Bedwise</a>
-            </div>
+  <main id="main">
+    <section class="page-head" aria-labelledby="page-title">
+      <div class="container">
+        <h1 id="page-title">How the Model Works</h1>
+        <p class="lead">This is a transparent educational model, not a validated clinical algorithm. Its numbers express contestable ethical assumptions so users can inspect and debate them.</p>
+        <ul class="facts" aria-label="The model at a glance">
+          <li><strong data-count="variables">7</strong> decisions</li>
+          <li><strong data-count="options">21</strong> options</li>
+          <li><strong data-count="indicators">7</strong> indicators</li>
+          <li><strong data-count="effects">147</strong> rule effects</li>
+          <li><strong data-count="interactions">4</strong> draft interactions</li>
+        </ul>
+      </div>
+    </section>
 
-            <div class="dropdown dropdown-end lg:hidden">
-                <button tabindex="0" class="btn btn-ghost">Menu</button>
-                <ul tabindex="0" class="dropdown-content menu bg-base-200 text-base-content rounded-box w-64 z-50 p-2 shadow mt-2">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="simulator.html">Simulator</a></li>
-                    <li><a href="model_works.html">How the Model Works</a></li>
-                    <li><a href="references.html">References, AI Use, and Contributions</a></li>
-                </ul>
-            </div>
-
-            <ul class="menu menu-horizontal hidden lg:flex flex-nowrap whitespace-nowrap ml-auto">
-                <li><a href="index.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">Home</a></li>
-                <li><a href="simulator.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">Simulator</a></li>
-                <li><a href="model_works.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">How the Model Works</a></li>
-                <li><a href="references.html" class="hover:bg-(--color-primary-hover) hover:text-white rounded-md transition-colors duration-200">References, AI Use, and Contributions</a></li>
-            </ul>
+    <!-- Calculation -->
+    <section class="section" id="calculation" aria-labelledby="calc-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="calc-title">Calculation</h2>
         </div>
-    </header>
-
-    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="flex flex-row gap-4 my-7">
-            <p class="flex-1 text-2xl font-bold tracking-wider">
-                  How the Model Works
-              </p>
+        <ol class="steps">
+          <li>
+            <h3>1. Start at <span data-count="baseline">50</span></h3>
+            <p>Every indicator starts at <span data-count="baseline">50</span>, the middle of the 0–100 scale.</p>
+            <p class="note"><strong>Assumption:</strong> Our data document gives no starting value, so we use 50, as the course sample does.</p>
+          </li>
+          <li>
+            <h3>2. Add the effect of each choice</h3>
+            <p>Each of the seven decisions has three options. The chosen option adds or subtracts points on every indicator, from <span data-count="fx-min">−25</span> to <span data-count="fx-max">+25</span>.</p>
+          </li>
+          <li>
+            <h3>3. Add interactions, then cap</h3>
+            <p>When two decisions combine in one of the ways listed below, that interaction adds its own effect. The total is then capped between 0 and 100.</p>
+          </li>
+        </ol>
+        <p class="formula">score = clamp(0, 100, <span class="hl" data-count="baseline">50</span> + Σ option effects + Σ interaction effects)</p>
+        <div class="scale-note">
+          <h3>How the effect sizes were set</h3>
+          <p>Each option changes each indicator in steps of 5 points: ±5 is a slight effect, ±10 moderate, ±15 strong, ±20 very strong and ±25 the strongest in the model. The group set each number by discussion and agreement, using the sources and the 100-bed scenario. The sizes rank the options against each other on each indicator, for the reasons given under <a href="#justification">Rules and their justification</a>. They are hypothetical, not measured outcomes.</p>
+          <p><span data-count="revised">10</span> effects were revised on 17 December 2026 and are listed below the rules table: eight so that every option has an advantage over each alternative on at least one indicator, and two because who makes the decision does not change how much computing the AI does.</p>
         </div>
-        <div class="flex-1 flex flex-col items-center">
-            <div class="bg-white border border-base-300 border-l-4 border-l-secondary rounded-xl p-6 shadow-sm w-full h-35 animate-fade-in-up">
-                <div class="flex flex-col gap-4">
-                    <p class="text-sm font-semibold uppercase tracking-wider">
-                        Patients and families
-                    </p>
-                    <p class="text-base md:text-lg leading-relaxed opacity-90 max-w-3xl">
-                        This is a transparent educational model, not a validated clinical algorithm. Its numbers express contestable ethical assumptions so users can inspect and debate them.
-                    </p>
-                </div>
-            </div>
+      </div>
+    </section>
+
+    <!-- Indicators -->
+    <section class="section" id="indicators" aria-labelledby="ind-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="ind-title">Consequence indicators</h2>
+          <p>Each indicator belongs to a course area. A higher score is better for all seven.</p>
         </div>
-        <div class="flex flex-row gap-4 my-7">
-            <p class="flex-1 text-2xl font-bold tracking-wider">
-                  Calculator
-              </p>
+        <div class="table-wrap">
+          <table class="data" id="ind-table"></table>
         </div>
-        <div class="bg-primary text-primary-content rounded-xl p-2 md:p-4 shadow-md animate-fade-in-up">
-          <div class="flex flex-col gap-4">
-              <p class="text-base md:text-lg leading-relaxed opacity-90 max-w-3xl">
-                  indicator score = clamp(0, 100, baseline + sum of all selected rule effects)
-              </p>
-          </div>
+      </div>
+    </section>
+
+    <!-- Rules -->
+    <section class="section" id="rules" aria-labelledby="rules-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="rules-title">Rules</h2>
+          <p>How each option moves each indicator, in points: <span data-count="effects">147</span> effects in all, copied from our data document except <span data-count="revised">8</span> revised on 17 December 2026 and listed below the table. Blue cells raise a score and red cells lower it.</p>
         </div>
-        <section class="mt-10 mb-8" aria-labelledby="rule-map-heading">
-            <h2 id="rule-map-heading" class="text-2xl font-bold tracking-wider mb-5">
-                Rule map
-            </h2>
-            <div class="overflow-x-auto rounded-xl border border-base-300 bg-base-200 shadow-sm">
-                <table class="table w-full text-base-content">
-                    <thead class="bg-primary text-primary-content">
-                        <tr>
-                            <th>Decision</th>
-                            <th>Main positive effect</th>
-                            <th>Main cost or risk</th>
-                            <th>Ethical areas applied</th>
-                        </tr>
-                    </thead>
-                    <tbody class="[&>tr]:border-base-300 [&>tr:nth-child(even)]:bg-accent/35">
-                        <tr class="bg-base-200">
-                            <td>Higher clinical urgency weight</td>
-                            <td>Safety and speed</td>
-                            <td>Can amplify documentation/access bias</td>
-                            <td>AI; equity; professional judgment</td>
-                        </tr>
-                        <tr>
-                            <td>Fairness audit or vulnerability uplift</td>
-                            <td>Equity</td>
-                            <td>More review; contested group definitions</td>
-                            <td>Justice; responsible innovation</td>
-                        </tr>
-                        <tr>
-                            <td>Human review</td>
-                            <td>Safety and accountability</td>
-                            <td>Delay and workload</td>
-                            <td>Professional responsibility; AI oversight</td>
-                        </tr>
-                        <tr>
-                            <td>More data</td>
-                            <td>Context and prediction</td>
-                            <td>Privacy, breach, and energy costs</td>
-                            <td>Digital rights; cybersecurity; sustainability</td>
-                        </tr>
-                        <tr>
-                            <td>Explanation and appeal</td>
-                            <td>Due process and trust</td>
-                            <td>Time and staffing</td>
-                            <td>Rights ethics; governance</td>
-                        </tr>
-                        <tr>
-                            <td>Compute frequency</td>
-                            <td>Freshness</td>
-                            <td>Carbon and monitoring load</td>
-                            <td>Computing sustainability; software development</td>
-                        </tr>
-                        <tr>
-                            <td>Security controls</td>
-                            <td>Confidentiality and resilience</td>
-                            <td>Cost and usability friction</td>
-                            <td>Cybersecurity; professional responsibility</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-        <section class="mb-8" aria-labelledby="worked-example-heading">
-            <h2 id="worked-example-heading" class="text-2xl font-bold tracking-wider mb-3">
-                Worked example
-            </h2>
-            <p class="text-base md:text-lg leading-relaxed opacity-90 max-w-6xl">
-                Choosing broad linked records raises safety because more clinical context is available, but lowers privacy, security resilience, and sustainability. Adding strong security recovers part of the security score, while data minimization is still stronger for privacy. This is a genuine trade-off, not a single correct answer.
-            </p>
-        </section>
+        <div class="table-wrap">
+          <table class="data rules-table" id="rules-table"></table>
+        </div>
+        <details class="table-toggle revisions" id="revisions"></details>
+      </div>
+    </section>
 
-        <section class="mb-8" aria-labelledby="ethical-foundations-heading">
-            <h2 id="ethical-foundations-heading" class="text-2xl font-bold tracking-wider mb-5">
-                Ethical foundations
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <article class="bg-white border border-base-300 rounded-xl p-5 shadow-sm animate-fade-in-up">
-                    <h3 class="text-lg font-semibold text-(--color-heading) mb-4">Utilitarianism</h3>
-                    <p class="leading-relaxed opacity-90">Maximize timely health benefit and efficient bed use, while recognizing that totals can hide unequal burdens.</p>
-                </article>
-                <article class="bg-white border border-base-300 rounded-xl p-5 shadow-sm animate-fade-in-up">
-                    <h3 class="text-lg font-semibold text-(--color-heading) mb-4">Justice and fairness</h3>
-                    <p class="leading-relaxed opacity-90">Protect people who are worst off and test whether rankings systematically disadvantage groups.</p>
-                </article>
-                <article class="bg-white border border-base-300 rounded-xl p-5 shadow-sm animate-fade-in-up">
-                    <h3 class="text-lg font-semibold text-(--color-heading) mb-4">Rights and duty ethics</h3>
-                    <p class="leading-relaxed opacity-90">Preserve privacy, explanation, appeal, human dignity, and the clinician's duty of care.</p>
-                </article>
-                <article class="bg-white border border-base-300 rounded-xl p-5 shadow-sm animate-fade-in-up">
-                    <h3 class="text-lg font-semibold text-(--color-heading) mb-4">Professional responsibility</h3>
-                    <p class="leading-relaxed opacity-90">Document limits, validate performance, secure data, monitor drift, enable incident reporting, and never present the simulator as clinical advice.</p>
-                </article>
-            </div>
-        </section>
+    <!-- Justification -->
+    <section class="section" id="justification" aria-labelledby="just-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="just-title">Rules and their justification</h2>
+          <p>For each decision: why its rules exist, what supports them, their assumptions and limitations, how the scores were set, and the course areas they apply. All numbers are hypothetical.</p>
+        </div>
+        <div class="notes-grid" id="notes-grid"></div>
+      </div>
+    </section>
 
-        <section class="mb-8" aria-labelledby="model-limitations-heading">
-            <h2 id="model-limitations-heading" class="text-2xl font-bold tracking-wider mb-3">
-                Model limitations
-            </h2>
-            <ul class="list-disc pl-6 space-y-1 text-base md:text-lg leading-relaxed opacity-90">
-                <li>Weights are normative teaching choices, not estimates from patient outcomes.</li>
-                <li>The model does not use real patient data or protected attributes.</li>
-                <li>Scores do not prove legality, safety, or fairness.</li>
-                <li>Real deployment requires clinical validation, privacy impact assessment, security testing, ethics review, stakeholder consultation, accessibility testing, and ongoing audit.</li>
-            </ul>
-        </section>
-        
-        
-    </main>
+    <!-- Interactions -->
+    <section class="section" id="interactions" aria-labelledby="ix-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="ix-title">Variable interactions</h2>
+          <p>Each interaction uses a different pair of decisions and says when it applies (if), what it changes (then) and why (because). They were drafted with AI assistance and must be checked by the group.</p>
+        </div>
+        <div class="grid-2" id="ix-grid"></div>
+      </div>
+    </section>
 
-    <footer class="bg-primary text-primary-content mt-8">
-        <p class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-sm opacity-90">
-            Educational rule-based simulation only. It must not be used for real clinical decisions.
-        </p>
-    </footer>
+    <!-- Worked example -->
+    <section class="section" id="example" aria-labelledby="example-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="example-title">Worked example</h2>
+          <p>How an interaction changes the scores, in three steps.</p>
+        </div>
+        <div class="card">
+          <ol class="example" id="example-steps"></ol>
+          <p class="example-summary" id="example-summary"></p>
+        </div>
+      </div>
+    </section>
 
+    <!-- Patient priority score -->
+    <section class="section" id="factors" aria-labelledby="factors-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="factors-title">Patient priority score</h2>
+          <p>The hospital's decision-support tool calculates a transparent priority score for each patient from five weighted clinical factors. The weights come from our research document. It is the score that the “Medical urgency” option of the Allocation criteria decision ranks patients by, and the starting point for “Medical urgency with equity considerations”. The simulator itself scores hospital policies, not patients.</p>
+        </div>
+        <figure class="card chart">
+          <figcaption class="chart-head">
+            <h3>Factor weights</h3>
+            <span class="small muted">Share of the priority score</span>
+          </figcaption>
+          <ol class="bars" id="factor-bars"></ol>
+        </figure>
+        <h3 class="table-title">Factor details</h3>
+        <div class="table-wrap">
+          <table class="data" id="factor-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ethical foundations -->
+    <section class="section" id="foundations" aria-labelledby="found-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="found-title">Ethical foundations</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th scope="col">Theory</th><th scope="col">What it asks of the model</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Utilitarianism</th><td>Maximize timely health benefit and efficient bed use, while recognizing that totals can hide unequal burdens.</td></tr>
+              <tr><th scope="row">Justice and fairness</th><td>Protect people who are worst off and test whether rankings systematically disadvantage groups.</td></tr>
+              <tr><th scope="row">Rights and duty ethics</th><td>Preserve privacy, explanation, appeal, human dignity, and the clinician's duty of care.</td></tr>
+              <tr><th scope="row">Professional responsibility</th><td>Document limits, validate performance, secure data, monitor drift, enable incident reporting, and never present the simulator as clinical advice.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Limitations -->
+    <section class="section" id="limitations" aria-labelledby="limits-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="limits-title">Model-wide assumptions and limitations</h2>
+        </div>
+        <ul class="bullets">
+          <li>Weights are normative teaching choices, not estimates from patient outcomes.</li>
+          <li>The model does not use real patient data or protected attributes.</li>
+          <li>Scores do not prove legality, safety, or fairness.</li>
+          <li>Real deployment requires clinical validation, privacy impact assessment, security testing, ethics review, stakeholder consultation, accessibility testing, and ongoing audit.</li>
+          <li>The starting value of 50 is an assumption, because our data document does not give one.</li>
+          <li>Scores stop at 0 and 100. With some combinations an indicator's raw total passes a limit, so a further change in that direction does not move its bar; the simulator's score breakdown still shows the raw total.</li>
+          <li>The four variable interactions, the justification of each decision's rules, the note on how the effect sizes were set, the simulator's one-line option descriptions, its who-gains and who-loses lines and the added rows of the Home page's stakeholder table are drafts written with AI assistance and are not yet verified by the group.</li>
+          <li>The model reflects our group's reading of the sources. We did not consult patients, families, nurses, doctors or hospital managers, so their priorities may differ from ours.</li>
+          <li>Every number in the model is hypothetical: the option effects, the interaction effects, the starting value of 50 and the priority-score weights express our judgement of direction and size, not measured outcomes.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="simulator.html">Simulator</a>
+        <a href="model_works.html">How the Model Works</a>
+        <a href="references.html">References, AI Use &amp; Contributions</a>
+      </nav>
+      <div class="footer-bottom">
+        <span>IS 201 · Technology and Society Ethics Simulator · Healthcare prioritization</span>
+        <span>Group: ethical.exe</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
