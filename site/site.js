@@ -186,7 +186,6 @@
     return `<article class="card ix-card" data-ix="${ix.id}">
         <div class="ix-top">
           <span class="ix-pair">${ix.id} · ${esc(a.name)} × ${esc(b.name)}</span>
-          <span class="chip chip-draft">Draft: group to verify</span>
         </div>
         <h3>${esc(ix.title)}</h3>
         <div class="ix-cases">
