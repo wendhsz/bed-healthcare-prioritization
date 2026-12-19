@@ -271,6 +271,7 @@
 
   // DRAFT interactions (Claude-drafted, group to verify). Each uses a different pair of variables.
   // A case fires when every listed variable has one of the listed options.
+  // `because` and `sources` are kept as the group's notes; since 19 Dec 2026 the site no longer shows them.
   const interactions = [
     { id: 'I1', pair: ['V1', 'V3'], draft: true,
       title: 'Equity needs information about disadvantage',

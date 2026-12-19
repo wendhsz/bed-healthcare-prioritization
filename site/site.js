@@ -197,8 +197,6 @@
               ${tryControl(k) ? `<div>${tryControl(k)}</div>` : ''}
             </div>`).join('')}
         </div>
-        <p class="ix-because"><span class="kw">Because</span>${esc(ix.because)}</p>
-        <ul class="ix-sources" aria-label="Sources">${ix.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
         ${opts.mode === 'button' ? '<div class="ix-foot"><span class="chip" data-status>Not active</span></div>' : ''}
       </article>`;
   }
