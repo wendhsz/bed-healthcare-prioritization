@@ -820,8 +820,6 @@ table.data caption { padding: 10px 12px; caption-side: top; text-align: left; co
   .disclosure > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 
-.table-note { margin-top: 10px; }
-
 .timeline { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 24px; margin: 0; padding: 0; list-style: none; }
 .timeline li { display: grid; align-content: start; gap: 4px; padding-top: 12px; border-top: 2px solid var(--ink); }
 .timeline strong { color: var(--ink); }
